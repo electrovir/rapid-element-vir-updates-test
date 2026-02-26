@@ -5,6 +5,7 @@ import {viraFormCssVars, viraTheme} from 'vira';
 
 export const VirUpdate = defineElement<{
     allowSkip: boolean;
+    showFps: boolean;
 }>()({
     tagName: 'vir-update',
     styles: css`
@@ -31,7 +32,7 @@ export const VirUpdate = defineElement<{
     init({updateState, inputs, state}) {
         const skipMs = inputs.allowSkip
             ? randomInteger({
-                  min: 10,
+                  min: 0,
                   max: 1000,
               })
             : 0;
@@ -82,7 +83,9 @@ export const VirUpdate = defineElement<{
     render({inputs, state}) {
         const content = [
             `Count: ${String(state.count).padStart(6, ' ')}`,
-            inputs.allowSkip ? undefined : `FPS:   ${String(state.fps).padStart(6, ' ')}`,
+            inputs.allowSkip || !inputs.showFps
+                ? undefined
+                : `FPS:   ${String(state.fps).padStart(6, ' ')}`,
         ]
             .filter(check.isTruthy)
             .join('\n');

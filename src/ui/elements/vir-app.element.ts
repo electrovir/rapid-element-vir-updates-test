@@ -27,6 +27,7 @@ export const VirApp = defineElement()({
             return html`
                 <${VirUpdate.assign({
                     allowSkip: true,
+                    showFps: false,
                 })}></${VirUpdate}>
             `;
         });
@@ -34,6 +35,7 @@ export const VirApp = defineElement()({
         return html`
             <${VirUpdate.assign({
                 allowSkip: false,
+                showFps: true,
             })}></${VirUpdate}>
             <section class="group">${updateTemplates}</section>
         `;
